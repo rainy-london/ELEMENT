@@ -1,0 +1,50 @@
+# ELEMENT training configuration for CIRR
+
+dataset:
+  name: cirr
+  data_path: ./data/CIRR
+  scene_graph_path: ./scenegraph/cirr_scene_graphs.pkl
+  image_size: 224
+  target_ratio: 1.25
+  noise_ratio: 0.2
+
+model:
+  backbone: Blip2QformerCir
+  model_type: pretrain
+  freeze_vit: true
+
+psfe:
+  enabled: true
+  num_heads: 4
+  local_gat_layers: 1
+  global_gat_layers: 3
+  gat_heads: 16
+  dropout: 0.1
+
+dmd:
+  enabled: true
+  num_prototypes: 64       # Z
+  chn_top_k: 8             # K
+  tau_ctx: 0.1             # Context distribution temperature
+  gmm_threshold: 0.5       # delta_gmm
+  mfp_threshold: 0.5       # delta_mfp
+
+mal:
+  alpha: 0.5               # Weight for L_hard
+  beta: 0.5                # Weight for L_align
+  omega: 0.3               # Synthetic negative mixing ratio
+  tau: 0.07                # Retrieval temperature for L_robust
+  margin: 0.2              # Triplet hinge margin gamma
+
+training:
+  optimizer: adamw
+  lr: 2.0e-5
+  weight_decay: 0.05
+  betas: [0.9, 0.98]
+  eps: 1.0e-7
+  scheduler: cosine
+  batch_size: 128
+  num_epochs: 10
+  num_workers: 8
+  seed: 42
+  output_dir: ./outputs/cirr_noise20

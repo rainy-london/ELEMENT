@@ -1,0 +1,26 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Datasets, cached scene graphs, and checkpoints
+data/
+scenegraph/
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# Experiment outputs & logs
+outputs/
+logs/
+*.log
+
+# IDE / OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
